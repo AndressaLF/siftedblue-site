@@ -20,28 +20,34 @@ if (!item) {
   return Astro.redirect(`${import.meta.env.BASE_URL}${category}`);
 }
 
+const base = import.meta.env.BASE_URL;
+const isEditorialSummary = category === 'the-verdict' || category === 'blueprints' || category === 'signals';
+const isLabNote = category === 'lab-notes';
+
 const mdPath = path.join(process.cwd(), item.source_md);
 let summaryParagraphs: string[] = [];
-if (fs.existsSync(mdPath)) {
+if (isLabNote && fs.existsSync(mdPath)) {
   const body = fs
     .readFileSync(mdPath, 'utf-8')
     .replace(/^---[\s\S]*?---\n?/, '')
     .replace(/^#+\s+.+\n/m, '')
-    .replace(/\*\*FTC Disclosure:?\*\*[^\n]+\n?/i, '');
+    .replace(/\*\*FTC Disclosure:?\*\*[^\n]+\n?/gi, '')
+    .replace(/^>\s*\*\*Affiliate Disclosure[\s\S]*?\n\n/im, '');
   summaryParagraphs = body
     .split(/\n\n+/)
     .map((p) => p.replace(/^##\s+.+$/gm, '').replace(/[#*_`|]/g, '').trim())
     .filter((p) => p.length > 40 && !p.startsWith('|') && !p.startsWith('---'))
-    .slice(0, category === 'lab-notes' ? 40 : 3);
+    .slice(0, 40);
 }
 
 const hasAffiliate = Boolean(item.affiliate_url);
 const pros = item.pros ?? [];
 const cons = item.cons ?? [];
 const verdict = item.verdict ?? '';
+const summaryText = item.excerpt?.trim() ?? '';
 ---
 
-<BaseLayout title={item.title} description={item.excerpt} ogType="article">
+<BaseLayout title={item.title} description={isEditorialSummary ? summaryText.slice(0, 160) : item.excerpt} ogType="article">
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
     <CategoryBadge category={category} />
 
@@ -53,18 +59,38 @@ const verdict = item.verdict ?? '';
 
     <h1 class="mt-6 text-3xl sm:text-4xl font-bold text-slate-900">{item.title}</h1>
 
+    {isEditorialSummary && (
+      <div class="mt-6 rounded-xl border border-brand-100 bg-brand-50/60 p-5 text-slate-700">
+        <p class="text-base leading-relaxed">
+          This is a <strong>SiftedBlue editorial summary</strong>—not the full review. I filter offers through our
+          <a href={`${base}lab-notes/how-we-score-affiliate-offers-2026`} class="text-brand-700 hover:underline font-medium">
+            published scoring rubric
+          </a>
+          before they earn a Verdict page. The complete analysis and hop links live on Medium.
+        </p>
+      </div>
+    )}
+
     <div class="mt-6">
       {item.medium_url || category !== 'lab-notes' ? (
         <MediumCta url={item.medium_url} />
       ) : null}
     </div>
 
-    <div class="mt-8 article-body">
-      <p class="text-lg">{item.excerpt}</p>
-      {summaryParagraphs.map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
-    </div>
+    {isEditorialSummary && summaryText && (
+      <div class="mt-8 article-body space-y-4">
+        <h2 class="text-xl font-semibold text-slate-900">What buyers are asking</h2>
+        <p class="text-lg text-slate-700 leading-relaxed">{summaryText}</p>
+      </div>
+    )}
+
+    {isLabNote && (
+      <div class="mt-8 article-body space-y-4">
+        {summaryParagraphs.map((paragraph) => (
+          <p class="text-slate-700 leading-relaxed">{paragraph}</p>
+        ))}
+      </div>
+    )}
 
     {(pros.length > 0 || cons.length > 0) && (
       <div class="mt-10 grid sm:grid-cols-2 gap-6">
@@ -100,7 +126,7 @@ const verdict = item.verdict ?? '';
     {verdict && (
       <div class="mt-8 bg-brand-50 border border-brand-200 rounded-xl p-5">
         <h2 class="font-semibold text-brand-900 mb-2">Verdict</h2>
-        <p class="text-brand-800">{verdict}</p>
+        <p class="text-brand-800 leading-relaxed">{verdict}</p>
       </div>
     )}
 

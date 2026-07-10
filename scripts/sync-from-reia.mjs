@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractExcerpt, extractTitle, parseProsCons } from './markdown-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -23,49 +24,6 @@ function loadEnvOverrides() {
     overrides[key.trim()] = rest.join('=').trim();
   }
   return overrides;
-}
-
-function extractTitle(markdown) {
-  const h1 = markdown.match(/^#\s+(.+)$/m);
-  if (h1) return h1[1].trim();
-  const fm = markdown.match(/^---[\s\S]*?title:\s*["']?(.+?)["']?\s*$/m);
-  if (fm) return fm[1].trim();
-  return null;
-}
-
-function extractExcerpt(markdown, maxWords = 150) {
-  const body = markdown
-    .replace(/^---[\s\S]*?---\n?/, '')
-    .replace(/^#+\s+.+\n/, '')
-    .replace(/\*\*FTC Disclosure[\s\S]*?(?=\n\n)/i, '')
-    .replace(/\[.*?\]\(.*?\)/g, '')
-    .replace(/[#*_>`]/g, '')
-    .trim();
-  const words = body.split(/\s+/).filter(Boolean);
-  if (words.length <= maxWords) return words.join(' ');
-  return words.slice(0, maxWords).join(' ') + '…';
-}
-
-function parseProsCons(markdown) {
-  const pros = [];
-  const cons = [];
-  let verdict = '';
-
-  const prosMatch = markdown.match(/##\s*Pros\s*\n([\s\S]*?)(?=\n##|\n$)/i);
-  const consMatch = markdown.match(/##\s*Cons\s*\n([\s\S]*?)(?=\n##|\n$)/i);
-  const verdictMatch = markdown.match(/##\s*(?:Verdict|Key Takeaway|Bottom Line)\s*\n([\s\S]*?)(?=\n##|\n$)/i);
-
-  const parseList = (block) =>
-    (block ?? '')
-      .split('\n')
-      .map((line) => line.replace(/^[-*]\s*/, '').trim())
-      .filter(Boolean);
-
-  if (prosMatch) pros.push(...parseList(prosMatch[1]));
-  if (consMatch) cons.push(...parseList(consMatch[1]));
-  if (verdictMatch) verdict = verdictMatch[1].trim().replace(/\n+/g, ' ');
-
-  return { pros, cons, verdict };
 }
 
 function ensureDir(dir) {
