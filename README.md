@@ -8,9 +8,9 @@ Site editorial estático em inglês (EN-US) para compradores de SaaS, produtos d
 
 | Tópico | Seção |
 |--------|-------|
-| Contexto | [Visão geral](#visão-geral) · [Fluxos](#fluxos) · [Categorias](#categorias-editoriais) |
-| Técnico | [Stack](#stack) |
-| Publicação | [**Deploy — manual completo**](#deploy--manual-completo-do-zero-ao-site-online) · [Operação contínua](#operação-contínua) |
+| Contexto | [Visão geral](#visão-geral) · [Conexão RE-IA](#conexão-com-o-re-ia) · [Fluxos](#fluxos) |
+| Técnico | [Stack](#stack) · [Resumo virtual](docs/RESUMO-VIRTUAL.md) |
+| Publicação | [**Deploy**](#deploy--manual-completo-do-zero-ao-site-online) · [**Medium + sync**](./docs/manual/12-MEDIUM-PUBLISH.md) · [Operação contínua](#operação-contínua) |
 | Referência | [Comandos](#comandos) · [Troubleshooting](#troubleshooting) · [Marketplace](#marketplace) |
 | Docs | [Manual oficial](#manual-oficial) · [Segurança](#segurança) |
 
@@ -27,7 +27,43 @@ Site editorial estático em inglês (EN-US) para compradores de SaaS, produtos d
 | [Carrd](https://carrd.co) | URL temporária se marketplace pedir link antes do deploy ([guia](./docs/manual/09-DEPLOY-CARRD.md)) |
 | RE-IA (Python, privado) | Gera `.md` + `.meta.json` — sync via pasta compartilhada |
 
-Manual completo: [docs/manual/README.md](./docs/manual/README.md)
+Manual completo: [docs/manual/README.md](./docs/manual/README.md) · Resumo e status: [docs/RESUMO-VIRTUAL.md](./docs/RESUMO-VIRTUAL.md)
+
+---
+
+## Conexão com o RE-IA
+
+Dois projetos no mesmo drive, **sem API** — o site lê arquivos que o RE-IA grava no disco.
+
+| Projeto | Pasta | Papel |
+|---------|-------|-------|
+| **RE-IA** (Python, privado) | Pasta local do RE-IA (não versionada) | Pesquisa, `produce`, scores |
+| **siftedblue-site** (este repo) | Clone deste repositório | Site público, sync, GitHub Pages |
+
+```
+RE-IA produce  →  output/*.md + *.meta.json
+                        ↓
+                 npm run sync  →  src/content/
+                        ↓
+                 git push  →  GitHub Pages (resumo + legal)
+
+Mesmo .md  →  Medium (artigo completo + hoplinks) — manual
+```
+
+| RE-IA escreve em | Site copia para |
+|------------------|-----------------|
+| `modules/digital_affiliate/output/` | `src/content/{categoria}/` |
+| `storage/exports/{id}.json` | `content_manifest.json` (scores) |
+
+```bash
+# RE-IA
+python -m modules.digital_affiliate.cli produce --id <ID>
+
+# Site
+npm run sync && npm run build && git push
+```
+
+Detalhes: [docs/RESUMO-VIRTUAL.md](./docs/RESUMO-VIRTUAL.md) · [05-REIA-INTEGRATION.md](./docs/manual/05-REIA-INTEGRATION.md)
 
 ---
 
@@ -212,13 +248,14 @@ O deploy transforma os arquivos deste repositório em um site público gratuito 
 | 3 | Git | GitHub Pages | `git push` → Actions build |
 | 4 | — | Site | Resumo + CTA exibidos online |
 
-**Pipeline manual (Medium)**
+**Pipeline manual (Medium)** — detalhes em [12-MEDIUM-PUBLISH.md](./docs/manual/12-MEDIUM-PUBLISH.md)
 
 | # | De | Para | Ação |
 |---|-----|------|------|
-| 1 | RE-IA | Medium | Publicar `.md` completo + hoplinks |
-| 2 | Medium | meta | Adicionar `medium_url` no `.meta.json` |
-| 3 | meta | Site | `npm run sync` → `git push` |
+| 1 | Site | GitHub Pages | `sync` + `push` — resumo online |
+| 2 | `.md` | Medium | Publicar completo + hoplinks + Topics |
+| 3 | Medium | `.meta.json` | Colar `medium_url` |
+| 4 | meta | Site | `npm run sync` → `git push` — CTA Medium |
 
 <table width="100%">
 <tr>
@@ -252,15 +289,17 @@ Cada publicação pertence a **uma** categoria. Rotas: `/blueprints`, `/the-verd
 
 Site 100% estático — sem banco, backend ou CMS pago.
 
-| Ferramenta | Função |
-|------------|--------|
-| [Astro](https://astro.build) | Gera HTML estático a partir de `.astro` |
-| [Tailwind CSS](https://tailwindcss.com) | Layout e estilo mobile-first |
-| [Node.js](https://nodejs.org) 20+ / npm | Build local e CI |
-| Markdown + `content_manifest.json` | Conteúdo e índice de artigos |
-| [GitHub Pages](https://pages.github.com) | Hospedagem gratuita |
-| [GitHub Actions](https://github.com/features/actions) | Deploy automático (`.github/workflows/deploy.yml`) |
-| `scripts/sync-from-reia.mjs` | Importa artigos do RE-IA |
+| Ferramenta | Versão | Função |
+|------------|--------|--------|
+| [Astro](https://astro.build) | ^5.7.10 | HTML estático |
+| [@astrojs/tailwind](https://docs.astro.build/en/guides/integrations-guide/tailwind/) | ^6.0.2 | Integração Tailwind |
+| [Tailwind CSS](https://tailwindcss.com) | ^3.4.17 | Estilo mobile-first |
+| Node.js | 20+ | Build local e CI |
+| Markdown + manifest | — | Conteúdo editorial |
+| [GitHub Pages](https://pages.github.com) | — | Hospedagem (`dist/` via Actions) |
+| `sync-from-reia.mjs` | — | Ponte com RE-IA |
+
+Status e versões: [docs/manual/11-PROJECT-STATUS.md](./docs/manual/11-PROJECT-STATUS.md)
 
 ---
 
@@ -312,7 +351,7 @@ O Astro **compila** os arquivos do projeto em HTML estático (pasta `dist/`). O 
 **Windows (PowerShell):**
 
 ```powershell
-cd y:\repositorios_github\como_minerar\siftedblue-site
+cd caminho\para\siftedblue-site
 ```
 
 **O que esperar:** o prompt mostra o caminho da pasta. Todos os comandos abaixo rodam aqui.
@@ -330,7 +369,7 @@ cd y:\repositorios_github\como_minerar\siftedblue-site
   "site_url": "https://SEU_USUARIO.github.io/siftedblue-site",
   "medium_handle": "seu_handle_medium",
   "medium_base_url": "https://medium.com/@seu_handle_medium",
-  "contact_email": "zunawebstore@gmail.com"
+  "contact_email": "seu-email-de-contato@exemplo.com"
 }
 ```
 
@@ -339,7 +378,7 @@ cd y:\repositorios_github\como_minerar\siftedblue-site
 | `site_url` | URL pública final do site | `https://andressa.github.io/siftedblue-site` |
 | `medium_handle` | Seu @ no Medium (sem @) | `andressa_writes` |
 | `medium_base_url` | URL do perfil Medium | `https://medium.com/@andressa_writes` |
-| `contact_email` | E-mail de contato/FTC | já preenchido |
+| `contact_email` | E-mail de contato/FTC (público no site) | `contato@sua-marca.com` |
 
 **1.2 — Edite `astro.config.mjs`** (na raiz do projeto):
 
@@ -398,7 +437,7 @@ npm run dev
 | Página | URL local | O que deve aparecer |
 |--------|-----------|---------------------|
 | Home | `/siftedblue-site/` | Slogan + 4 categorias |
-| About | `/siftedblue-site/about` | Bio da Andressa |
+| About | `/siftedblue-site/about` | Página About |
 | Lab Note | `/siftedblue-site/lab-notes/how-we-score-affiliate-offers-2026` | Artigo sobre rubrica |
 | Disclosure | `/siftedblue-site/disclosure` | Texto FTC |
 
@@ -578,8 +617,16 @@ Detalhes: [05-REIA-INTEGRATION](./docs/manual/05-REIA-INTEGRATION.md) · [06-WOR
 
 ### Medium
 
-1. Publique o `.md` completo no Medium (hoplinks no artigo)
-2. `medium_url` no `.meta.json` → `npm run sync` → `git push`
+Guia completo: **[12-MEDIUM-PUBLISH.md](./docs/manual/12-MEDIUM-PUBLISH.md)** — publicar no Medium e atualizar site, manifest e deploy.
+
+Resumo:
+
+1. `npm run sync` + `git push` — resumo do artigo no site
+2. Publicar `.md` completo no Medium (hoplinks + FTC + Topics)
+3. Copiar URL do post → `medium_url` no `.meta.json` (RE-IA ou `src/content/lab-notes/`)
+4. `npm run sync` → `git push` — botão *Read full story on Medium* no site
+5. Link de volta no rodapé do Medium para o GitHub Pages
+
 
 ### Atualizações no site
 
@@ -644,12 +691,36 @@ URL urgente? [Carrd](./docs/manual/09-DEPLOY-CARRD.md)
 | [README](./docs/manual/README.md) | Índice |
 | [00-OBJECTIVE](./docs/manual/00-OBJECTIVE.md) | Objetivos |
 | [07-MEDIUM-AND-CARRD](./docs/manual/07-MEDIUM-AND-CARRD.md) | Medium vs Carrd vs Astro |
-| [08-DEPLOY-GITHUB-PAGES](./docs/manual/08-DEPLOY-GITHUB-PAGES.md) | Deploy completo |
+| [12-MEDIUM-PUBLISH](./docs/manual/12-MEDIUM-PUBLISH.md) | **Publicar no Medium + sync** |
+| [08-DEPLOY-GITHUB-PAGES](./docs/manual/08-DEPLOY-GITHUB-PAGES.md) | Deploy (GitHub Actions) |
+| [11-PROJECT-STATUS](./docs/manual/11-PROJECT-STATUS.md) | Status técnico |
+| [RESUMO-VIRTUAL](./docs/RESUMO-VIRTUAL.md) | Resumo + conexão RE-IA |
 | [10-CONTENT-CONTRACT](./docs/manual/10-CONTENT-CONTRACT.md) | Schema do manifest |
 
 ---
 
 ## Segurança
+
+### O que pode ficar público (proposital)
+
+Estes dados aparecem no site e em `site.config.json` — são identidade da marca, não segredos:
+
+- `site_url`, `medium_handle`, `medium_base_url`
+- `contact_email` (página Contact e FTC)
+- Nome editorial na página About (se você escolheu usar)
+
+### O que **não** deve ir para o GitHub
+
+| Item | Onde configurar |
+|------|-----------------|
+| Paths do RE-IA na sua máquina | `.env` (copie de `.env.example`) — **nunca** commite `.env` |
+| API keys, tokens, `GEMINI_API_KEY` | Apenas no RE-IA (privado) |
+| `local_cache.db` do RE-IA | RE-IA local |
+| Exports de sessão Cursor | `cursor_siftedblue_site_construction.md` está no `.gitignore` |
+
+**Regra:** documentação usa `SEU_USUARIO`, exemplos genéricos e variáveis — não paths absolutos do Windows (`Y:\...`) nem e-mails pessoais que não sejam o contato público da marca.
+
+### FTC e links
 
 - Não commitar `.env`, `GEMINI_API_KEY` ou `local_cache.db` do RE-IA
 - Hoplinks com `rel="nofollow sponsored"`

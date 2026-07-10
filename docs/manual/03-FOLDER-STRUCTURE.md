@@ -3,7 +3,7 @@
 ```
 siftedblue-site/
 ├── README.md                 # README principal (emoticons + sumário)
-├── site.config.json          # Config global: URLs, e-mail, paths RE-IA
+├── site.config.json          # Config global: URLs, e-mail, Medium (paths RE-IA: null — use .env)
 ├── .env.example              # Override de paths RE-IA (não commitar .env)
 ├── .gitignore
 ├── astro.config.mjs          # Astro + Tailwind + base GitHub Pages
@@ -12,7 +12,8 @@ siftedblue-site/
 ├── tsconfig.json
 │
 ├── docs/
-│   └── manual/               # Este manual (11 arquivos)
+│   ├── RESUMO-VIRTUAL.md       # Resumo executivo + conexão RE-IA
+│   └── manual/                 # Manual oficial (13 arquivos, incl. 12-MEDIUM-PUBLISH)
 │
 ├── scripts/
 │   └── sync-from-reia.mjs    # Copia output RE-IA → src/content + manifest

@@ -23,8 +23,8 @@ Use **somente** quando precisar de URL profissional antes do Astro estar no ar.
 | **About** | 2 frases da brand bio |
 | **Link** | Medium → `https://medium.com/@YOUR_MEDIUM_HANDLE` |
 | **Link** | GitHub Pages (quando live) |
-| **Seção FTC** | Parágrafo curto + e-mail `zunawebstore@gmail.com` |
-| **Contact** | `mailto:zunawebstore@gmail.com` |
+| **Seção FTC** | Parágrafo curto + e-mail de `contact_email` em `site.config.json` |
+| **Contact** | `mailto:` + mesmo e-mail público da marca |
 | **Artigos** | 1–2 links (Medium ou lab note quando existir) |
 
 4. Publique — URL tipo `https://something.carrd.co`

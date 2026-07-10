@@ -1,6 +1,6 @@
 # Prompt — Bootstrap do site SiftedBlue (copiar no projeto do site)
 
-> **Como usar:** crie uma pasta nova (ex.: `y:\repositorios_github\siftedblue-site\`), abra no Cursor, cole **todo o bloco abaixo** como primeira mensagem ao agente.
+> **Como usar:** crie uma pasta nova (ex.: `siftedblue-site/`), abra no Cursor, cole **todo o bloco abaixo** como primeira mensagem ao agente.
 
 ---
 
@@ -100,9 +100,9 @@ O conteúdo promocional **não é escrito do zero no site**. Ele vem do projeto 
 
 | Variável | Caminho padrão |
 |----------|----------------|
-| `REIA_ROOT` | `Y:\repositorios_github\como_minerar\New folder` |
-| `REIA_CONTENT_DIR` | `{REIA_ROOT}\modules\digital_affiliate\output` |
-| `REIA_EXPORTS_DIR` | `{REIA_ROOT}\storage\exports` |
+| `REIA_ROOT` | Caminho local do projeto RE-IA (configure no `.env`, não commitar) |
+| `REIA_CONTENT_DIR` | `{REIA_ROOT}/modules/digital_affiliate/output` |
+| `REIA_EXPORTS_DIR` | `{REIA_ROOT}/storage/exports` |
 
 ### Contrato de arquivos do RE-IA
 
@@ -263,7 +263,7 @@ I earn commissions through affiliate links. That does not change my verdict. [Af
 
 ### Disclosure, Privacy, Contact
 
-Mesma estrutura FTC do projeto Discoverly anterior, substituindo **Discoverly** → **SiftedBlue** e e-mail configurável em `site.config.json` (`zunawebstore@gmail.com` como default).
+Mesma estrutura FTC do projeto Discoverly anterior, substituindo **Discoverly** → **SiftedBlue** e e-mail configurável em `site.config.json` (`contact_email`).
 
 Privacy: referenciar `siftedblue.github.io` ou domínio custom.
 
@@ -486,11 +486,11 @@ O `README.md` na raiz do site **deve** seguir esta estrutura:
   "site_url": "https://YOUR_GITHUB_USER.github.io/siftedblue-site",
   "medium_handle": "YOUR_MEDIUM_HANDLE",
   "medium_base_url": "https://medium.com/@YOUR_MEDIUM_HANDLE",
-  "contact_email": "zunawebstore@gmail.com",
+  "contact_email": "contato@sua-marca.com",
   "carrd_url": null,
   "reia": {
-    "content_dir": "Y:/repositorios_github/como_minerar/New folder/modules/digital_affiliate/output",
-    "exports_dir": "Y:/repositorios_github/como_minerar/New folder/storage/exports"
+    "content_dir": null,
+    "exports_dir": null
   },
   "default_category": "the-verdict",
   "ftc_short": "This page contains affiliate links. I may earn a commission at no extra cost to you."

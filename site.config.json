@@ -5,11 +5,12 @@
   "site_url": "https://AndressaLF.github.io/siftedblue-site",
   "medium_handle": "@siftedblue",
   "medium_base_url": "https://medium.com/@siftedblue",
+  "medium_bio": "SiftedBlue: I sift SaaS & digital products for serious buyers. Honest drawbacks included. Home: AndressaLF.github.io/siftedblue-site",
   "contact_email": "siftedblue@gmail.com",
   "carrd_url": null,
   "reia": {
-    "content_dir": "Y:/repositorios_github/como_minerar/New folder/modules/digital_affiliate/output",
-    "exports_dir": "Y:/repositorios_github/como_minerar/New folder/storage/exports"
+    "content_dir": null,
+    "exports_dir": null
   },
   "default_category": "the-verdict",
   "ftc_short": "This page contains affiliate links. I may earn a commission at no extra cost to you."

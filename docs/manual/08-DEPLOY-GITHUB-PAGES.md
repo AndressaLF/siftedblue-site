@@ -1,96 +1,79 @@
-# 08 — Deploy GitHub Pages
-
-## Pré-requisitos
-
-- Repositório GitHub: `siftedblue-site` (ou nome do seu usuário)
-- Node.js 20+
-- `site.config.json` com `site_url` correto
-
-## Config Astro
-
-Em `astro.config.mjs`:
-
-```js
-site: 'https://YOUR_GITHUB_USER.github.io',
-base: '/siftedblue-site',
-```
-
-Se o repo for `USERNAME.github.io` (user site), use `base: '/'`.
-
-## GitHub Actions (recomendado)
-
-Crie `.github/workflows/deploy.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
-```
-
-## Habilitar Pages no GitHub
-
-1. Settings → Pages
-2. Source: **GitHub Actions**
-3. Após primeiro push na `main`, URL: `https://USER.github.io/siftedblue-site/`
-
-## Build local
-
-```bash
-npm install
-npm run build
-npm run preview
-```
-
-Saída em `dist/`.
-
-## Domínio custom (opcional)
-
-1. Adicione `CNAME` em `public/CNAME` com seu domínio
-2. Configure DNS no registrador
-3. Atualize `site_url` em `site.config.json`
-4. Ajuste `base` para `/` se usar apex domain
-
-## Troubleshooting
-
-| Problema | Solução |
-|----------|---------|
-| CSS 404 | Verifique `base` no astro.config |
-| Rotas 404 | GitHub Pages precisa de `trailingSlash` — Astro default ok |
-| Manifest vazio | Rode `npm run sync`; Lab Note seed deve existir |
+# 08 — Deploy GitHub Pages
+
+## Configuração do projeto
+
+| Item | Valor |
+|------|-------|
+| Repositório | `siftedblue-site` (nome recomendado) |
+| URL | `https://SEU_USUARIO.github.io/siftedblue-site/` |
+| Branch do código | `main` |
+| Pasta publicada | `dist/` (via GitHub Actions — **não** commitar) |
+| Branch `gh-pages` | **Não usada** |
+
+Substitua `SEU_USUARIO` pelo login GitHub em `site.config.json` e `astro.config.mjs`.
+
+## Pré-requisitos
+
+- Node.js 20+
+- `npm run build` sem erros localmente
+- Repositório público no GitHub
+
+## Config Astro (`astro.config.mjs`)
+
+```js
+const siteUrl = 'https://SEU_USUARIO.github.io';
+const base = '/siftedblue-site';
+```
+
+`base` deve coincidir com o nome do repositório.
+
+## Stack para o CI
+
+O workflow usa as mesmas versões do `package.json`:
+
+- Astro `^5.7.10`
+- `@astrojs/tailwind` `^6.0.2`
+- Tailwind `^3.4.17`
+
+## GitHub Actions (já no repo)
+
+Arquivo: `.github/workflows/deploy.yml`
+
+- Dispara em push na `main`
+- Roda `npm ci` + `npm run build`
+- Publica conteúdo de `dist/` no GitHub Pages
+
+Não é necessário criar branch `gh-pages` nem commitar `dist/`.
+
+## Habilitar Pages (uma vez)
+
+1. Repositório → **Settings** → **Pages**
+2. **Build and deployment → Source** → **GitHub Actions**
+3. Push na `main` → aguardar ✓ em **Actions**
+
+## Build local
+
+```bash
+npm install
+npm run build    # gera dist/
+npm run preview  # testa dist/ localmente
+```
+
+## Domínio custom (opcional)
+
+1. `public/CNAME` com seu domínio
+2. DNS no registrador
+3. Atualizar `site_url` em `site.config.json`
+4. `base: '/'` se usar apex domain
+
+## Troubleshooting
+
+| Problema | Solução |
+|----------|---------|
+| CSS 404 | `base: '/siftedblue-site'` em `astro.config.mjs` |
+| Rotas 404 | Acessar URL com `/siftedblue-site/` |
+| Build falha no Actions | Reproduzir com `npm run build` local; ver logs |
+| `postcss` undefined | Não usar Astro 7 + tailwind v2 — ver [11-PROJECT-STATUS.md](./11-PROJECT-STATUS.md) |
+| Manifest vazio | Rodar `npm run sync`; Lab Note seed deve existir |
+
+Guia passo a passo no [README.md](../../README.md#deploy--manual-completo-do-zero-ao-site-online).

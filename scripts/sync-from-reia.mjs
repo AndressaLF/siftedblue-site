@@ -97,29 +97,39 @@ function collectExistingManualItems() {
       if (!file.endsWith('.md')) continue;
       const slug = file.replace(/\.md$/, '');
       const metaPath = path.join(dir, `${slug}.meta.json`);
-      if (fs.existsSync(metaPath)) continue;
       const mdPath = path.join(dir, file);
       const markdown = fs.readFileSync(mdPath, 'utf-8');
       const fmCategory = markdown.match(/^category:\s*(\S+)/m);
       const itemCategory = fmCategory?.[1] ?? category;
       if (!VALID_CATEGORIES.has(itemCategory)) continue;
+
+      let meta = {};
+      if (fs.existsSync(metaPath)) {
+        try {
+          meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
+        } catch {
+          console.warn(`[sync] Invalid manual meta: ${metaPath}`);
+        }
+      }
+
       const title = extractTitle(markdown) ?? slug;
       const { pros, cons, verdict } = parseProsCons(markdown);
+      const mediumUrl = meta.medium_url ?? null;
       items.push({
         slug,
         category: itemCategory,
-        opportunity_id: null,
+        opportunity_id: meta.opportunity_id ?? null,
         title,
-        platform: 'manual',
+        platform: meta.platform ?? 'manual',
         keyword: null,
         product_name: null,
-        affiliate_url: null,
-        medium_url: null,
+        affiliate_url: meta.affiliate_url ?? null,
+        medium_url: mediumUrl,
         epc: null,
         opportunity_score: null,
         excerpt: extractExcerpt(markdown),
         source_md: `src/content/${itemCategory}/${slug}.md`,
-        published_on_medium: false,
+        published_on_medium: Boolean(mediumUrl),
         pros,
         cons,
         verdict,

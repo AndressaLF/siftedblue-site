@@ -14,7 +14,9 @@ Artigos sincronizados do RE-IA ou escritos à mão. Cada publicação vive em **
 | Arquivo | Obrigatório | Descrição |
 |---------|-------------|-----------|
 | `{slug}.md` | Sim | Corpo do artigo (inglês) |
-| `{slug}.meta.json` | Se veio do RE-IA | `affiliate_url`, `platform`, `medium_url`, `category` |
+| `{slug}.meta.json` | RE-IA ou manual | `affiliate_url`, `platform`, `medium_url`, `category` |
+
+Lab Notes manuais podem ter `{slug}.meta.json` só com `medium_url` após publicar no Medium. Ver [12-MEDIUM-PUBLISH.md](../../docs/manual/12-MEDIUM-PUBLISH.md).
 
 ## Sync
 
@@ -22,6 +24,6 @@ Artigos sincronizados do RE-IA ou escritos à mão. Cada publicação vive em **
 npm run sync
 ```
 
-Copia de `REIA_CONTENT_DIR` → pasta da categoria e regenera `src/data/content_manifest.json`.
+Copia de `REIA_CONTENT_DIR` (definido no `.env`) → pasta da categoria e regenera `src/data/content_manifest.json`.
 
 Não edite o manifest à mão em produção.

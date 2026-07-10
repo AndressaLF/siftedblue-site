@@ -2,6 +2,8 @@
 
 Fluxo ponta a ponta, do research à publicação.
 
+> **Publicar no Medium (detalhado):** [12-MEDIUM-PUBLISH.md](./12-MEDIUM-PUBLISH.md)
+
 ## 1. Descobrir oportunidade (RE-IA)
 
 ```bash
@@ -36,6 +38,8 @@ npm run sync
 
 Revise `src/data/content_manifest.json` e arquivos em `src/content/`.
 
+Configure paths do RE-IA no `.env` (não commite). Ver [05-REIA-INTEGRATION.md](./05-REIA-INTEGRATION.md).
+
 ## 5. Preview local
 
 ```bash
@@ -44,41 +48,66 @@ npm run dev
 
 Abra `http://localhost:4321/siftedblue-site/`
 
-## 6. Publicar no Medium
-
-- Importe ou cole o `.md` completo
-- Hoplinks do `affiliate_url` no artigo Medium
-- Copie URL do post publicado
-
-## 7. Atualizar medium_url
-
-Adicione `medium_url` no `.meta.json` do RE-IA (ou re-sync após editar meta copiado) e rode `npm run sync` de novo.
-
-## 8. Build e deploy
+## 6. Deploy do resumo no site
 
 ```bash
 npm run build
 git add .
-git commit -m "sync: new verdict ..."
+git commit -m "sync: new content"
 git push
 ```
 
-GitHub Actions publica em GitHub Pages (ver 08-DEPLOY).
+GitHub Actions publica em GitHub Pages (ver [08-DEPLOY-GITHUB-PAGES.md](./08-DEPLOY-GITHUB-PAGES.md)).
+
+## 7. Publicar no Medium
+
+Siga o guia **[12-MEDIUM-PUBLISH.md](./12-MEDIUM-PUBLISH.md)** — Fases B e C.
+
+Resumo:
+
+1. Cole ou importe o `.md` completo no Medium
+2. Hoplinks do `affiliate_url` no artigo (se monetizado)
+3. FTC no topo; até 5 Topics; link de volta para o site no rodapé
+4. Publique e copie a URL do post
+
+## 8. Atualizar `medium_url` e sincronizar
+
+| Origem | Onde editar |
+|--------|-------------|
+| RE-IA | `output/{slug}.meta.json` |
+| Lab Note manual | `src/content/lab-notes/{slug}.meta.json` |
+
+```json
+{
+  "medium_url": "https://medium.com/@handle/seu-post-id"
+}
+```
+
+Depois:
+
+```bash
+npm run sync
+npm run build
+git add .
+git commit -m "sync: link slug to Medium"
+git push
+```
 
 ## 9. Marketplace
 
 Cadastre a URL estável:
 
-`https://YOUR_GITHUB_USER.github.io/siftedblue-site`
+`https://SEU_USUARIO.github.io/siftedblue-site`
 
 Páginas que revisores costumam checar: `/about`, `/disclosure`, `/contact`, `/lab-notes/`.
 
 ## Checklist rápido por artigo
 
 - [ ] FTC no topo do `.md`
-- [ ] Duas limitações honestas
+- [ ] Duas limitações honestas (monetizado)
 - [ ] `category` correto
-- [ ] Sync executado
-- [ ] Medium publicado
-- [ ] `medium_url` atualizado
+- [ ] Sync + push — resumo no site
+- [ ] Medium publicado (artigo completo)
+- [ ] `medium_url` no `.meta.json`
+- [ ] Sync + push — CTA Medium no site
 - [ ] Build sem erros

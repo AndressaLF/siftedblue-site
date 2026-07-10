@@ -59,6 +59,9 @@ $RECYCLE.BIN/
 *.sublime-workspace
 .cursor/
 
+# Export de sessão Cursor — pode conter paths locais e dados pessoais
+cursor_siftedblue_site_construction.md
+
 # ─── Deploy / hospedagem (artefatos locais) ───────────────────
 .vercel/
 .netlify/

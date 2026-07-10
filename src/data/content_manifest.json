@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-09T00:00:00.000Z",
+  "generated_at": "2026-07-10T00:30:07.308Z",
   "site": "SiftedBlue",
   "items": [
     {
@@ -11,15 +11,15 @@
       "keyword": null,
       "product_name": null,
       "affiliate_url": null,
-      "medium_url": null,
+      "medium_url": "https://medium.com/@siftedblue/how-we-score-affiliate-offers-in-2026-08f1295a1661",
       "epc": null,
       "opportunity_score": null,
-      "excerpt": "Every product I recommend passes through the same rubric before it earns a Blueprint, Verdict, or Signal on SiftedBlue. This Lab Note explains the criteria—refund terms, real use cases, competitor context, and honest drawbacks—so you know exactly how I filter noise before you commit.",
+      "excerpt": "FTC Disclosure: This page does not contain affiliate links. It explains our methodology for evaluating offers that may appear elsewhere on SiftedBlue. Why a rubric matters SiftedBlue exists to filter market hype before you spend money. Without a published rubric, \"honest review\" is just marketing copy. This Lab Note is the contract between me and you: here is exactly how I score SaaS, digital products, and tech offers before they earn a Blueprint, Verdict, or Signal. The five filters Every offer passes through five gates. A single hard fail usually disqualifies a recommendation. 1. Refund and billing clarity - Is the refund window stated clearly on the official sales page? - Are recurring charges disclosed before checkout? - Can I verify terms without hunting through footnotes? Fail example: Hidden auto-renewal or vague \"satisfaction guarantee\" with no process. 2. Real use case fit - Who is this actually for—and who should…",
       "source_md": "src/content/lab-notes/how-we-score-affiliate-offers-2026.md",
-      "published_on_medium": false,
+      "published_on_medium": true,
       "pros": [],
       "cons": [],
-      "verdict": "Transparency is the product. If a offer fails our filters, it does not get a monetized page—period."
+      "verdict": "Transparency is the product. If an offer fails our filters, it does not get a monetized page—period.\r \r ---\r \r *Questions about this rubric? [Contact me](/contact).*"
     }
   ]
 }

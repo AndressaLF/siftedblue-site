@@ -67,6 +67,14 @@ Qualquer outro valor no meta → fallback para `site.config.json` → `default_c
 
 Exceção: primeiro clone antes de qualquer sync pode usar seed commitado com 1 Lab Note.
 
+## `medium_url` após publicar no Medium
+
+1. Salve a URL do post em `{slug}.meta.json` (RE-IA `output/` ou `src/content/lab-notes/` para manuais).
+2. Rode `npm run sync` — o manifest recebe `medium_url` e `published_on_medium: true`.
+3. `git push` — o componente `MediumCta` no site aponta para o post.
+
+Guia completo: [12-MEDIUM-PUBLISH.md](./12-MEDIUM-PUBLISH.md).
+
 ## Exemplo mínimo (seed)
 
 ```json

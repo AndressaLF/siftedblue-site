@@ -48,12 +48,14 @@ Desative ou redirecione Carrd quando:
 ```
 RE-IA → sync → Astro build → GitHub Pages (oficial)
                     ↓
-            operador → Medium (completo)
+            operador → Medium (completo) — ver 12-MEDIUM-PUBLISH
                     ↓
-            atualiza medium_url
+            medium_url no .meta.json → sync → push
                     ↓
      (opcional) Carrd → até Pages estar live
 ```
+
+**Guia passo a passo Medium + sync:** [12-MEDIUM-PUBLISH.md](./12-MEDIUM-PUBLISH.md)
 
 ## Regras de link
 
