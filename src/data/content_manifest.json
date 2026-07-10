@@ -1,34 +1,7 @@
 {
-  "generated_at": "2026-07-10T01:41:30.601Z",
+  "generated_at": "2026-07-10T01:47:59.264Z",
   "site": "SiftedBlue",
   "items": [
-    {
-      "slug": "cbspark-honest-review",
-      "category": "the-verdict",
-      "opportunity_id": "4359b7778f790e9d",
-      "title": "cbspark — Honest Review",
-      "platform": "clickbank",
-      "keyword": null,
-      "product_name": null,
-      "affiliate_url": "https://hop.clickbank.net/?affiliate=andressalf&vendor=cbspark&tid=medium_4359b7778f790e9d",
-      "medium_url": null,
-      "epc": null,
-      "opportunity_score": null,
-      "excerpt": "Shoppers comparing cbspark want to know whether a ~$47 digital offer actually solves their problem—or if the sales page oversells typical results. This summary flags what to verify before checkout.",
-      "source_md": "src/content/the-verdict/cbspark-honest-review.md",
-      "published_on_medium": false,
-      "pros": [
-        "Digital delivery at ~$47 with instant access after purchase",
-        "Sold on Clickbank where refund windows are stated on the official checkout page",
-        "Useful starting point if you are comparing cbspark with similar offers in the same niche"
-      ],
-      "cons": [
-        "Marketing pages often overstate outcomes—check recent buyer comments before paying",
-        "You must confirm refund length, rebills, and support channels on the vendor site yourself",
-        "SiftedBlue has not completed a paid hands-on audit yet—treat this as a research summary"
-      ],
-      "verdict": "If cbspark matches your use case, read the refund policy and vendor terms first. Skip it if you need verified hands-on proof or clearer independent reviews."
-    },
     {
       "slug": "how-we-score-affiliate-offers-2026",
       "category": "lab-notes",
@@ -47,6 +20,33 @@
       "pros": [],
       "cons": [],
       "verdict": "Transparency is the product. If an offer fails our filters, it does not get a monetized page—period."
+    },
+    {
+      "slug": "spark-by-clickbank-review",
+      "category": "the-verdict",
+      "opportunity_id": "4359b7778f790e9d",
+      "title": "Spark by ClickBank Review: Is ClickBank's Official Training Worth ~$47/Month?",
+      "platform": "clickbank",
+      "keyword": null,
+      "product_name": null,
+      "affiliate_url": "https://hop.clickbank.net/?affiliate=andressalf&vendor=cbspark&tid=medium_4359b7778f790e9d",
+      "medium_url": null,
+      "epc": null,
+      "opportunity_score": null,
+      "excerpt": "Beginners exploring affiliate marketing often drown in guru courses with unclear refunds and recycled hype. Spark is ClickBank's own training subscription — but at roughly $47/month you still need to know whether the lessons, community, and tools justify the bill before you commit.",
+      "source_md": "src/content/the-verdict/spark-by-clickbank-review.md",
+      "published_on_medium": false,
+      "pros": [
+        "Built by ClickBank — training aligns with how their marketplace and hop links actually work",
+        "Modular video library covering traffic, copy, and offer selection for beginners",
+        "Subscription model lets you pause after you extract the modules you need — if you track renewal dates"
+      ],
+      "cons": [
+        "Monthly cost adds up if you do not implement quickly — education alone does not replace traffic work",
+        "Content depth may feel basic if you already run paid ads or email funnels elsewhere",
+        "Optional Accelerator upsell can increase total spend — budget for tools separately from the course"
+      ],
+      "verdict": "Spark by ClickBank is a legitimate starting point if you want vendor-aligned affiliate training and plan to sell ClickBank products in English. Skip it if you need advanced tactics, faster ROI, or hands-on proof before subscribing — and always confirm refund terms on the official page first."
     }
   ]
 }

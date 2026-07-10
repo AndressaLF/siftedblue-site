@@ -6,6 +6,7 @@
   "channel_primary": "youtube",
   "affiliate_url": "https://hop.clickbank.net/?affiliate=andressalf&vendor=cbspark&tid=medium_4359b7778f790e9d",
   "use_ai": false,
+  "curated_fallback": true,
   "checklist": [
     "Publish article on Medium (EN)",
     "Add FTC disclosure at top",

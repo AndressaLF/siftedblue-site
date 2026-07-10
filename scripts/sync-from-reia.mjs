@@ -109,6 +109,7 @@ function main() {
 
   if (contentDir && fs.existsSync(contentDir)) {
     const metaFiles = fs.readdirSync(contentDir).filter((f) => f.endsWith('.meta.json'));
+    const candidates = [];
 
     for (const metaFile of metaFiles) {
       const slug = metaFile.replace(/\.meta\.json$/, '');
@@ -123,11 +124,36 @@ function main() {
       let meta;
       try {
         meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
-      } catch (err) {
+      } catch {
         console.warn(`[sync] Skipping ${slug}: invalid meta.json`);
         continue;
       }
 
+      const score =
+        (meta.curated_fallback ? 2 : 0) +
+        (meta.use_ai ? 4 : 0) +
+        fs.statSync(mdPath).mtimeMs / 1e15;
+      candidates.push({ slug, metaPath, mdPath, meta, score });
+    }
+
+    const winnerByOpportunity = new Map();
+    for (const entry of candidates) {
+      const oppId = entry.meta.opportunity_id;
+      if (!oppId) continue;
+      const prev = winnerByOpportunity.get(oppId);
+      if (!prev || entry.score > prev.score) {
+        winnerByOpportunity.set(oppId, entry);
+      }
+    }
+
+    for (const entry of candidates) {
+      const oppId = entry.meta.opportunity_id;
+      if (oppId && winnerByOpportunity.get(oppId) !== entry) {
+        console.warn(`[sync] Skipping duplicate ${entry.slug} for opportunity ${oppId}`);
+        continue;
+      }
+
+      const { slug, metaPath, mdPath, meta } = entry;
       const category = meta.category && VALID_CATEGORIES.has(meta.category) ? meta.category : defaultCategory;
       const destDir = path.join(ROOT, 'src', 'content', category);
       const destMd = path.join(destDir, `${slug}.md`);
