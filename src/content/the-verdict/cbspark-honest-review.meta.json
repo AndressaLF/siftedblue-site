@@ -1,0 +1,14 @@
+{
+  "opportunity_id": "4359b7778f790e9d",
+  "vertical": "digital",
+  "platform": "clickbank",
+  "channel_primary": "youtube",
+  "affiliate_url": "https://hop.clickbank.net/?affiliate=andressalf&vendor=cbspark&tid=medium_4359b7778f790e9d",
+  "use_ai": false,
+  "checklist": [
+    "Publish article on Medium (EN)",
+    "Add FTC disclosure at top",
+    "Never post raw hoplink on Reddit",
+    "Track clicks with sub-id tid=medium_<id>"
+  ]
+}
