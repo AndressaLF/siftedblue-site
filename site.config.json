@@ -1,0 +1,16 @@
+{
+  "site_name": "SiftedBlue",
+  "tagline": "Filter the noise. Commit with clarity.",
+  "tagline_short": "Data-backed picks for serious buyers.",
+  "site_url": "https://AndressaLF.github.io/siftedblue-site",
+  "medium_handle": "@siftedblue",
+  "medium_base_url": "https://medium.com/@siftedblue",
+  "contact_email": "siftedblue@gmail.com",
+  "carrd_url": null,
+  "reia": {
+    "content_dir": "Y:/repositorios_github/como_minerar/New folder/modules/digital_affiliate/output",
+    "exports_dir": "Y:/repositorios_github/como_minerar/New folder/storage/exports"
+  },
+  "default_category": "the-verdict",
+  "ftc_short": "This page contains affiliate links. I may earn a commission at no extra cost to you."
+}

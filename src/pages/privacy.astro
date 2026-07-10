@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<BaseLayout
+  title="Privacy Policy | SiftedBlue"
+  description="Privacy policy for SiftedBlue."
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">Privacy Policy</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: July 2026</p>
+
+    <div class="mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <p>
+        This Privacy Policy describes how SiftedBlue ("we," "I," or "the site") handles information when you visit
+        {siteConfig.site_url} (or a custom domain pointing to this site).
+      </p>
+
+      <h2 class="text-xl font-semibold text-slate-900 pt-4">Information we collect</h2>
+      <p>
+        SiftedBlue is a static website. We do not operate user accounts, checkout, or a comment system on this site.
+        We do not intentionally collect personal data beyond what your browser sends to our hosting provider (GitHub Pages)
+        or what you voluntarily email us.
+      </p>
+
+      <h2 class="text-xl font-semibold text-slate-900 pt-4">Hosting and logs</h2>
+      <p>
+        The site is hosted on GitHub Pages. GitHub may collect standard server logs (IP address, browser type, pages
+        visited) as described in{' '}
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="text-brand-700 hover:underline" target="_blank" rel="noopener noreferrer">
+          GitHub's Privacy Statement
+        </a>.
+      </p>
+
+      <h2 class="text-xl font-semibold text-slate-900 pt-4">Third-party links</h2>
+      <p>
+        Articles may link to Medium, affiliate offer pages (Digistore24, ClickBank), and other external sites. Those
+        services have their own privacy policies. I am not responsible for their practices.
+      </p>
+
+      <h2 class="text-xl font-semibold text-slate-900 pt-4">Analytics</h2>
+      <p>
+        The MVP does not include analytics tracking. If analytics are added later, this policy will be updated.
+      </p>
+
+      <h2 class="text-xl font-semibold text-slate-900 pt-4">Contact</h2>
+      <p>
+        Questions about privacy:{' '}
+        <a href={`mailto:${siteConfig.contact_email}`} class="text-brand-700 hover:underline">
+          {siteConfig.contact_email}
+        </a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

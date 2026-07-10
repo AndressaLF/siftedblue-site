@@ -1,0 +1,50 @@
+---
+import type { Category } from '../lib/content';
+import { getItemsByCategory, getCategoryMeta } from '../lib/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentCard from './ContentCard.astro';
+import MediumCta from './MediumCta.astro';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const meta = getCategoryMeta(category)!;
+const items = getItemsByCategory(category);
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`${meta.label} | SiftedBlue`} description={meta.description}>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">{meta.label}</h1>
+    <p class="mt-4 text-lg text-slate-600 max-w-3xl">{meta.description}</p>
+
+    {items.length > 0 ? (
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {items.map((item) => (
+          <ContentCard item={item} />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-10 bg-white border border-dashed border-slate-300 rounded-xl p-8 text-center">
+        <p class="text-slate-600">
+          No {meta.label.toLowerCase()} published here yet. I am filtering the first batch through our rubric.
+        </p>
+        <p class="mt-2 text-sm text-slate-500">
+          Full stories will appear on Medium; summaries will land here after sync.
+        </p>
+        <div class="mt-6">
+          <MediumCta variant="secondary" />
+        </div>
+        {category === 'lab-notes' && (
+          <p class="mt-4 text-sm">
+            <a href={`${base}lab-notes/how-we-score-affiliate-offers-2026`} class="text-brand-700 hover:underline">
+              Read our scoring rubric →
+            </a>
+          </p>
+        )}
+      </div>
+    )}
+  </div>
+</BaseLayout>

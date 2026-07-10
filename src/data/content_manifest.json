@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-07-09T00:00:00.000Z",
+  "site": "SiftedBlue",
+  "items": [
+    {
+      "slug": "how-we-score-affiliate-offers-2026",
+      "category": "lab-notes",
+      "opportunity_id": null,
+      "title": "How We Score Affiliate Offers in 2026 (Transparent Rubric)",
+      "platform": "manual",
+      "keyword": null,
+      "product_name": null,
+      "affiliate_url": null,
+      "medium_url": null,
+      "epc": null,
+      "opportunity_score": null,
+      "excerpt": "Every product I recommend passes through the same rubric before it earns a Blueprint, Verdict, or Signal on SiftedBlue. This Lab Note explains the criteria—refund terms, real use cases, competitor context, and honest drawbacks—so you know exactly how I filter noise before you commit.",
+      "source_md": "src/content/lab-notes/how-we-score-affiliate-offers-2026.md",
+      "published_on_medium": false,
+      "pros": [],
+      "cons": [],
+      "verdict": "Transparency is the product. If a offer fails our filters, it does not get a monetized page—period."
+    }
+  ]
+}

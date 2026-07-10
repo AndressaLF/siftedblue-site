@@ -1,0 +1,129 @@
+---
+import type { Category } from '../lib/content';
+import { getItem } from '../lib/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryBadge from './CategoryBadge.astro';
+import FtcDisclosure from './FtcDisclosure.astro';
+import MediumCta from './MediumCta.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  category: Category;
+  slug: string;
+}
+
+const { category, slug } = Astro.props;
+const item = getItem(category, slug);
+
+if (!item) {
+  return Astro.redirect(`${import.meta.env.BASE_URL}${category}`);
+}
+
+const mdPath = path.join(process.cwd(), item.source_md);
+let summaryParagraphs: string[] = [];
+if (fs.existsSync(mdPath)) {
+  const body = fs
+    .readFileSync(mdPath, 'utf-8')
+    .replace(/^---[\s\S]*?---\n?/, '')
+    .replace(/^#+\s+.+\n/m, '')
+    .replace(/\*\*FTC Disclosure:?\*\*[^\n]+\n?/i, '');
+  summaryParagraphs = body
+    .split(/\n\n+/)
+    .map((p) => p.replace(/^##\s+.+$/gm, '').replace(/[#*_`|]/g, '').trim())
+    .filter((p) => p.length > 40 && !p.startsWith('|') && !p.startsWith('---'))
+    .slice(0, category === 'lab-notes' ? 40 : 3);
+}
+
+const hasAffiliate = Boolean(item.affiliate_url);
+const pros = item.pros ?? [];
+const cons = item.cons ?? [];
+const verdict = item.verdict ?? '';
+---
+
+<BaseLayout title={item.title} description={item.excerpt} ogType="article">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <CategoryBadge category={category} />
+
+    {hasAffiliate && (
+      <div class="mt-4">
+        <FtcDisclosure />
+      </div>
+    )}
+
+    <h1 class="mt-6 text-3xl sm:text-4xl font-bold text-slate-900">{item.title}</h1>
+
+    <div class="mt-6">
+      {item.medium_url || category !== 'lab-notes' ? (
+        <MediumCta url={item.medium_url} />
+      ) : null}
+    </div>
+
+    <div class="mt-8 article-body">
+      <p class="text-lg">{item.excerpt}</p>
+      {summaryParagraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+
+    {(pros.length > 0 || cons.length > 0) && (
+      <div class="mt-10 grid sm:grid-cols-2 gap-6">
+        {pros.length > 0 && (
+          <div class="bg-green-50 border border-green-200 rounded-xl p-5">
+            <h2 class="font-semibold text-green-900 mb-3">Pros</h2>
+            <ul class="space-y-2 text-sm text-green-800">
+              {pros.map((pro) => (
+                <li class="flex gap-2">
+                  <span>✓</span>
+                  <span>{pro}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {cons.length > 0 && (
+          <div class="bg-red-50 border border-red-200 rounded-xl p-5">
+            <h2 class="font-semibold text-red-900 mb-3">Cons</h2>
+            <ul class="space-y-2 text-sm text-red-800">
+              {cons.map((con) => (
+                <li class="flex gap-2">
+                  <span>✗</span>
+                  <span>{con}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    )}
+
+    {verdict && (
+      <div class="mt-8 bg-brand-50 border border-brand-200 rounded-xl p-5">
+        <h2 class="font-semibold text-brand-900 mb-2">Verdict</h2>
+        <p class="text-brand-800">{verdict}</p>
+      </div>
+    )}
+
+    <div class="mt-10 flex flex-col sm:flex-row gap-4">
+      {(item.medium_url || category !== 'lab-notes') && (
+        <MediumCta url={item.medium_url} />
+      )}
+      {hasAffiliate && (
+        <a
+          href={item.affiliate_url!}
+          class="btn-secondary"
+          rel="nofollow sponsored"
+          target="_blank"
+        >
+          See official offer page
+        </a>
+      )}
+    </div>
+
+    {hasAffiliate && (
+      <p class="mt-4 text-xs text-slate-500">
+        I earn a commission if you buy—at no extra cost to you.
+      </p>
+    )}
+  </article>
+</BaseLayout>

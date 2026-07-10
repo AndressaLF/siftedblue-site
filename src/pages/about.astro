@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<BaseLayout
+  title="About | SiftedBlue"
+  description="SiftedBlue is an independent research desk for products and technology."
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">Hi, I am Andressa — I sift before I recommend</h1>
+
+    <div class="mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <p>
+        SiftedBlue is an independent research desk for products and technology. I test offers, compare competitors,
+        and publish what survives our filters—honest drawbacks included. Full stories live on Medium; this site is
+        the editorial home: who I am, how I review, and an organized archive of Blueprints, Verdicts, Signals, and Lab Notes.
+      </p>
+      <p>
+        I am an independent affiliate publisher focused on the US digital market, with payouts in USD via Nomad.
+        I work with Digistore24 and ClickBank, and every monetized page includes clear affiliate disclosure.
+      </p>
+      <p>
+        SiftedBlue is not a store, a marketing course, or a generic news portal. I write in American English, first person,
+        with a direct tone—no easy-income promises, no hype.
+      </p>
+    </div>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">What I will not do</h2>
+    <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
+      <li>Promise guaranteed income from any product</li>
+      <li>Recommend offers I have not researched hands-on</li>
+      <li>Drop spammy affiliate links without context</li>
+    </ul>
+
+    <p class="mt-8">
+      <a href={`${import.meta.env.BASE_URL}contact`} class="text-brand-700 font-medium hover:underline">
+        Get in touch →
+      </a>
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import type { Category } from '../lib/content';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+
+const labels: Record<Category, string> = {
+  blueprints: 'Blueprint',
+  'the-verdict': 'The Verdict',
+  signals: 'Signal',
+  'lab-notes': 'Lab Note',
+};
+
+const colors: Record<Category, string> = {
+  blueprints: 'bg-brand-100 text-brand-800',
+  'the-verdict': 'bg-indigo-100 text-indigo-800',
+  signals: 'bg-amber-100 text-amber-900',
+  'lab-notes': 'bg-slate-200 text-slate-800',
+};
+---
+
+<span class={`inline-block text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full ${colors[category]}`}>
+  {labels[category]}
+</span>

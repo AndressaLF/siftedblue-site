@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediumCta from '../components/MediumCta.astro';
+import siteConfig from '../../site.config.json';
+
+const base = import.meta.env.BASE_URL;
+
+const rooms = [
+  {
+    title: 'Blueprints',
+    description: 'Definitive buying guides and Best lists.',
+    href: `${base}blueprints`,
+  },
+  {
+    title: 'The Verdict',
+    description: 'Deep reviews and head-to-head comparisons.',
+    href: `${base}the-verdict`,
+  },
+  {
+    title: 'Signals',
+    description: 'Trends and discoveries before they go mainstream.',
+    href: `${base}signals`,
+  },
+  {
+    title: 'Lab Notes',
+    description: 'How we test, score, and update our rubric.',
+    href: `${base}lab-notes`,
+  },
+];
+---
+
+<BaseLayout
+  title="SiftedBlue — Filter the Noise. Commit with Clarity."
+  description="Data-backed picks for serious buyers. I sift through SaaS, digital products, and tech offers so you do not have to wade through hype."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <p class="text-sm font-semibold text-brand-700 uppercase tracking-wide">SiftedBlue</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-bold text-slate-900 max-w-3xl leading-tight">
+        Data-backed picks for serious buyers
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 max-w-2xl">
+        I sift through SaaS, digital products, and tech offers so you do not have to wade through hype.
+        Every Blueprint, Verdict, and Signal on SiftedBlue is tied to clear criteria—refund terms, real use cases, and honest drawbacks.
+      </p>
+      <p class="mt-4 text-slate-600 max-w-2xl">
+        Full stories live on Medium. This site is my editorial home: organized archives, transparent methodology in Lab Notes,
+        and everything affiliates need to know upfront.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href={`${base}the-verdict`} class="btn-primary">Explore The Verdict</a>
+        <MediumCta variant="secondary" label="Read on Medium" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="text-2xl font-bold text-slate-900">Four rooms</h2>
+    <p class="mt-2 text-slate-600">Every publication lives in exactly one editorial category.</p>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {rooms.map((room) => (
+        <a
+          href={room.href}
+          class="block bg-white border border-slate-200 rounded-xl p-6 hover:border-brand-300 hover:shadow-sm transition-all group"
+        >
+          <h3 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">{room.title}</h3>
+          <p class="mt-2 text-sm text-slate-600">{room.description}</p>
+          <span class="inline-block mt-4 text-sm font-medium text-brand-700">Browse →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <p class="text-sm text-slate-600">
+        I earn commissions through affiliate links. That does not change my verdict.
+        <a href={`${base}disclosure`} class="text-brand-700 hover:underline ml-1">Affiliate Disclosure</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

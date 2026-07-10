@@ -1,0 +1,11 @@
+---
+import ArticlePage from '../../components/ArticlePage.astro';
+import { getArticlePaths } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const all = getArticlePaths();
+  return all.filter((p) => p.props.category === 'signals');
+}
+---
+
+<ArticlePage category={Astro.props.category} slug={Astro.props.slug} />

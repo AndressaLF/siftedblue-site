@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<BaseLayout
+  title="Contact | SiftedBlue"
+  description="Contact SiftedBlue for editorial and disclosure questions."
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">Contact</h1>
+    <p class="mt-6 text-slate-700 leading-relaxed">
+      For editorial questions, partnership inquiries, or disclosure clarifications, reach me by email:
+    </p>
+    <p class="mt-4">
+      <a
+        href={`mailto:${siteConfig.contact_email}`}
+        class="text-lg font-medium text-brand-700 hover:underline"
+      >
+        {siteConfig.contact_email}
+      </a>
+    </p>
+    <p class="mt-8 text-sm text-slate-600">
+      Full long-form articles are published on{' '}
+      <a href={siteConfig.medium_base_url} class="text-brand-700 hover:underline" target="_blank" rel="noopener noreferrer">
+        Medium
+      </a>.
+      This site hosts summaries, methodology, and legal pages for marketplace compliance.
+    </p>
+  </div>
+</BaseLayout>

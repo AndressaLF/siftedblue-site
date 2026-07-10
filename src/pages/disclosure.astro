@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../../site.config.json';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure | SiftedBlue"
+  description="FTC affiliate disclosure for SiftedBlue."
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">Affiliate Disclosure</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: July 2026</p>
+
+    <div class="mt-8 space-y-4 text-slate-700 leading-relaxed">
+      <p>
+        SiftedBlue ({siteConfig.site_url}) is an independent editorial site operated by Andressa. Some pages on this
+        site contain affiliate links to products and services I have researched and reviewed.
+      </p>
+      <p>
+        <strong>What that means:</strong> If you click an affiliate link and make a purchase, I may earn a commission
+        at no additional cost to you. This helps support the research and writing that goes into every Blueprint,
+        Verdict, and Signal.
+      </p>
+      <p>
+        <strong>What that does not mean:</strong> Commissions do not influence my verdict. I publish at least two honest
+        drawbacks on every monetized product page, and offers that fail our rubric are not recommended—regardless of
+        payout potential.
+      </p>
+      <p>
+        I participate in affiliate programs including Digistore24 and ClickBank. Hop links appear on monetized pages
+        and in full articles published on Medium. I do not use raw affiliate URLs in community posts or unsolicited messages.
+      </p>
+      <p>
+        For questions about this disclosure, contact me at{' '}
+        <a href={`mailto:${siteConfig.contact_email}`} class="text-brand-700 hover:underline">
+          {siteConfig.contact_email}
+        </a>.
+      </p>
+      <p>
+        This disclosure is provided in accordance with the U.S. Federal Trade Commission (FTC) guidelines on endorsements
+        and testimonials.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
